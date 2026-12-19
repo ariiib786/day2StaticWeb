@@ -550,7 +550,7 @@ if (typeof $ !== 'undefined') {
             const resultsGrid = $("#searchResultsGrid");
             const resultsHeading = $("#searchResultsHeading");
 
-            // Agar search box khaali hai, wapas normal home dikhao
+            // show home if search box is empty
             if (query === "") {
                 homeContent.show();
                 resultsSection.hide();
@@ -558,13 +558,13 @@ if (typeof $ !== 'undefined') {
                 return;
             }
 
-            // Home content chhupao, results section dikhao
+            // else hide the home section and display the result section instead
             homeContent.hide();
             resultsSection.show();
 
-            // Filter: sirf un songs jinka title query se START hota hai
+            // filter: the only matching songs
             const matchedSongs = [];
-            const seenTitles = new Set(); // duplicate titles hatane ke liye
+            const seenTitles = new Set(); // duplicate titles removing
 
             songs.forEach(function (song, index) {
                 const titleLower = song.title.toLowerCase();
@@ -600,7 +600,7 @@ if (typeof $ !== 'undefined') {
                 resultsGrid.append(cardHTML);
             });
 
-            // Naye cards pe click-to-play bhi kaam kare, isliye listener dobara attach karo
+            // to make the click to play work on the new cards
             $("#searchResultsGrid .spotify-card").off('click').on('click', function () {
                 let selectedIndex = parseInt($(this).attr("data-index"));
                 loadSong(selectedIndex);

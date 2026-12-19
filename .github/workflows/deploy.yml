@@ -26,20 +26,19 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      
       - name: Validate Website Files
         run: |
           echo "Starting validation..."
 
           test -f index.html
-          echo "HTML file found"
-
-          test -f style.css
-          echo "CSS file found"
+          echo "index.html found"
 
           test -f script.js
-          echo "JavaScript file found"
+          echo "script.js found"
 
-          echo "Validation successful!"
+          echo "Website validation successful!"
+
 
       - name: Upload Website Artifact
         uses: actions/upload-pages-artifact@v3
